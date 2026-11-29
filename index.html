@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les Gets Ski 3D</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: fun, direct, one action. IDEA: forfait de ski / affiche de station.
+   PICTURE: montagnes enneigées sous un ciel d'hiver, flocons qui tombent.
+   COLOUR and TYPE: bleu nuit #0d2a4a, neige blanche, orange #ff6b1a pour le bouton ; Outfit.
+   LAYOUT: une seule affiche plein écran, titre + bouton centrés au-dessus des sommets. */
+:root{color-scheme:light dark;--sky:#0d2a4a;--sky2:#1d5a8f;--snow:#f4f8fc;--ink:#ffffff;--accent:#ff6b1a}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;font:17px/1.5 Outfit,system-ui,sans-serif;color:var(--ink);background:linear-gradient(180deg,var(--sky) 0%,var(--sky2) 70%,#6fa8d6 100%);overflow:hidden}
+.poster{position:relative;min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;padding:clamp(40px,9vh,110px) 20px 0}
+h1{margin:0;font-weight:800;font-size:clamp(40px,8vw,84px);line-height:1.02;letter-spacing:-.01em;text-wrap:balance}
+.sub{margin:14px 0 30px;font-size:clamp(17px,2.2vw,21px);opacity:.9}
+.btn{display:inline-flex;align-items:center;gap:14px;min-height:64px;padding:16px 34px;border-radius:999px;background:var(--accent);color:#fff;font:700 clamp(19px,2.6vw,24px)/1 Outfit,sans-serif;text-decoration:none;box-shadow:0 10px 30px rgba(255,107,26,.45),0 2px 0 rgba(0,0,0,.15) inset;transition:transform .15s ease,box-shadow .15s ease}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(255,107,26,.55)}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.btn svg{width:26px;height:26px;flex:none}
+.btn[aria-disabled=true]{background:#5f7891;box-shadow:none;cursor:not-allowed}
+.meta{margin-top:14px;font-size:14px;opacity:.8}
+.how{margin:28px auto 0;max-width:420px;font-size:15px;opacity:.92;text-align:left;background:rgba(255,255,255,.1);border-radius:16px;padding:14px 18px}
+.how ol{margin:0;padding-left:20px}
+.mountains{position:fixed;left:0;right:0;bottom:0;width:100%;height:38vh;min-height:200px;z-index:-1}
+.flakes{position:fixed;inset:0;pointer-events:none;z-index:-1}
+.flake{position:absolute;top:-10px;width:6px;height:6px;border-radius:50%;background:#fff;opacity:.8;animation:fall linear infinite}
+@keyframes fall{to{transform:translate3d(30px,110vh,0)}}
+@media (prefers-reduced-motion:reduce){.flake{animation:none;display:none}.btn{transition:none}}
+@media (max-width:600px){body{overflow:auto}.mountains{height:28vh}}
+</style>
+</head>
+<body>
+<div class="flakes" id="flakes" aria-hidden="true"></div>
+<svg class="mountains" viewBox="0 0 1200 400" preserveAspectRatio="none" aria-hidden="true">
+  <defs>
+    <linearGradient id="far" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe2f3"/><stop offset="1" stop-color="#9fc1e0"/></linearGradient>
+    <linearGradient id="near" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dde9f5"/></linearGradient>
+  </defs>
+  <path d="M0 260 L140 150 L230 210 L380 90 L520 200 L640 120 L780 230 L900 110 L1040 200 L1200 140 L1200 400 L0 400Z" fill="url(#far)"/>
+  <path d="M380 90 L420 125 L400 130 L380 115 L360 132 L345 120Z M900 110 L940 145 L918 148 L900 135 L880 150 L866 138Z" fill="#fff"/>
+  <path d="M0 330 L170 230 L300 300 L470 190 L640 300 L820 210 L1000 310 L1200 240 L1200 400 L0 400Z" fill="url(#near)"/>
+  <g fill="#1f4a3a">
+    <path d="M110 360 l14 -40 l14 40z M150 370 l12 -34 l12 34z M1050 365 l15 -44 l15 44z M1090 372 l12 -32 l12 32z M560 380 l10 -28 l10 28z"/>
+  </g>
+</svg>
+<main class="poster">
+  <h1>Les Gets Ski 3D</h1>
+  <p class="sub">Le jeu de ski entre potes. Une seule étape : télécharger.</p>
+  <a id="dl" class="btn" href="#" aria-disabled="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M6 10l6 6 6-6"/><path d="M4 20h16"/></svg>
+    <span id="dlText">Télécharger le jeu</span>
+  </a>
+  <p class="meta" id="meta">Windows · environ 1 Go</p>
+  <div class="how">
+    <ol>
+      <li>Clic droit sur le fichier téléchargé → « Extraire tout ».</li>
+      <li>Ouvre le dossier et lance <strong>PdsSki.exe</strong>.</li>
+    </ol>
+  </div>
+</main>
+<script>
+{
+  // Lien de téléchargement du jeu (Google Drive, Dropbox, WeTransfer…)
+  const LIEN = "https://drive.google.com/uc?export=download&id=1qz6ogO4N8eTd45kdAsReFJAinFKdc-Ug";
+  const a = document.getElementById('dl');
+  if (LIEN) { a.href = LIEN; a.removeAttribute('aria-disabled'); a.target = '_blank'; a.rel = 'noopener'; }
+  else {
+    document.getElementById('meta').textContent = 'Lien de téléchargement bientôt disponible';
+    a.addEventListener('click', e => e.preventDefault());
+  }
+  const box = document.getElementById('flakes');
+  for (let i = 0; i < 60; i++) {
+    const f = document.createElement('span'); f.className = 'flake';
+    const s = 2 + Math.random() * 5;
+    f.style.cssText = `left:${Math.random()*100}%;width:${s}px;height:${s}px;opacity:${.4+Math.random()*.5};animation-duration:${6+Math.random()*8}s;animation-delay:${-Math.random()*14}s`;
+    box.appendChild(f);
+  }
+}
+</script>
+</body>
+</html>
